@@ -81,7 +81,7 @@ def layout(fig, yfmt, height=360):
 
 def embed(fig, alt, include_js):
     inner = fig.to_html(full_html=False, include_plotlyjs="cdn" if include_js else False,
-                        config={"displayModeBar": False, "responsive": True})
+                        config={"staticPlot": True, "responsive": True})
     return f'    <figure class="plot" role="img" aria-label="{alt}">\n{inner}\n    </figure>\n'
 
 
@@ -101,7 +101,6 @@ def build(folder, include_js):
     first_d, first_v = debt[0]
     last_d, last_v = debt[-1]
     fig = go.Figure(go.Scatter(x=x, y=y, mode="lines", line=dict(color=ACCENT, width=3),
-                               fill="tozeroy", fillcolor="rgba(181,23,47,.10)",
                                hovertemplate="%{y:$.2f} trillion<extra></extra>", name="Student loans"))
     layout(fig, "$.1f")
     fig.update_yaxes(ticksuffix="T")

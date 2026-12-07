@@ -75,7 +75,7 @@ def chart_html(fig, alt):
     global _first_chart
     inner = fig.to_html(full_html=False,
                         include_plotlyjs="cdn" if _first_chart else False,
-                        config={"displayModeBar": False, "responsive": True})
+                        config={"staticPlot": True, "responsive": True})
     _first_chart = False
     return f'    <figure class="plot" role="img" aria-label="{html.escape(alt)}">\n{inner}\n    </figure>'
 
